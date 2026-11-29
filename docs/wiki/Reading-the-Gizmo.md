@@ -105,8 +105,9 @@ whatever falls out of that, because that is the trim you will actually sail.
 
 ## Heel and the waterline
 
-The wind arrow has a knob on its outer end. Drag it out for more wind and in for less; the
-number beside it is the speed in knots, up to 100. Point at the arrow or the knob before you
+The wind arrow has a knob on its outer end. Drag it out for more wind and in for less. The
+label beside it shows the wind's angle off the bow, the same on either side, over its speed in
+knots, up to 100. The shipyard has no boat speed, so the angle is the wind the sails feel. Point at the arrow or the knob before you
 press: the one a press would take turns white and the other fades. When the shipyard opens, the
 arrow starts at the wind blowing in port, at its bearing against the way the boat is lying, and
 its speed.

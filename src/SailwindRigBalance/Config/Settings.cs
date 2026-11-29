@@ -78,7 +78,7 @@ namespace SailwindRigBalance.Config
         public static void Bind(ConfigFile config)
         {
             ShowEffort = config.Bind("Markers", "ShowCenterOfEffort", true,
-                "Show the magenta marker: where the sails pull, with each sail weighted by its force "
+                "Show the COE marker: where the sails pull, with each sail weighted by its force "
                 + "at best trim.");
 
             ShowResistance = config.Bind("Markers", "ShowCenterOfLateralResistance", true,

@@ -1616,10 +1616,16 @@ namespace SailwindRigBalance.UI
         private readonly GUIContent _windLabel = new GUIContent();
         private const float KnotsPerMeterPerSecond = 1.943844f;
 
+        /// <summary>Pixels between the knob's center and the bottom edge of the wind label above it.</summary>
+        private const float WindLabelGapPixels = 14f;
+
         /// <summary>
-        /// The wind speed beside the knob that sets it, and the heel beside the waterline it draws,
-        /// in the same paper labels as the sail forces. Knots for the wind because that is how a
-        /// sailor says it, and "kt" rather than "kn" so it cannot be misread next to "kN".
+        /// The wind beside the knob at the end of the arrow, and the heel beside the waterline it
+        /// draws, in the same paper labels as the sail forces. The wind label reads the arrow's angle
+        /// off the bow over its speed. The angle is the same on either bow, 0 to 180, the way a
+        /// sailor says how high she points; the shipyard has no boat speed, so it is the wind the
+        /// sails feel. Knots for the speed because that is how a sailor says it, and "kt" rather
+        /// than "kn" so it cannot be misread next to "kN".
         /// </summary>
         private void DrawWindLabels()
         {
@@ -1635,8 +1641,12 @@ namespace SailwindRigBalance.UI
                 Vector3 knob = camera.WorldToScreenPoint(_ring.KnobWorld);
                 if (knob.z > 0f)
                 {
-                    _windLabel.text = Mathf.RoundToInt(WindSpeed * KnotsPerMeterPerSecond) + " kt";
-                    DrawLabelAt(knob, _windLabel, new Vector2(0f, -22f));
+                    int offBow = Mathf.RoundToInt(Mathf.Abs(Mathf.DeltaAngle(0f, _ring.WindAngle)));
+                    _windLabel.text = offBow + "°\n" + Mathf.RoundToInt(WindSpeed * KnotsPerMeterPerSecond) + " kt";
+
+                    // Raised by its own height, so the two lines sit above the knob, clear of it.
+                    float height = _forceLabelStyle.CalcSize(_windLabel).y;
+                    DrawLabelAt(knob, _windLabel, new Vector2(0f, -(WindLabelGapPixels + height * 0.5f)));
                 }
             }
 
@@ -2694,12 +2704,12 @@ namespace SailwindRigBalance.UI
                 && Time.unscaledTime - _hoverSince >= HoverDelay;
 
             // The one case where silence would be dishonest: a sail whose center of effort does not
-            // follow its own size makes the magenta marker wrong, not merely imprecise. That one is
+            // follow its own size makes the COE marker wrong, not merely imprecise. That one is
             // not a hover hint, so it shows immediately, and stays put under the strip.
             if (_unreliable)
             {
                 Rect warning = MeasureNote("A sail's center of effort does not follow its size. "
-                    + "The magenta marker is unreliable.");
+                    + "The COE marker is unreliable.");
                 warning.x = _panel.xMax - warning.width;
                 warning.y = below;
                 DrawNote(warning);
