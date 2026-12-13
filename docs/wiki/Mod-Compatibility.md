@@ -58,6 +58,14 @@ and its Fisherman's Stays are not counted as part of the hull. Its sails keep th
 effort outside the part a resize scales and place it themselves on every force update, so it
 follows their size. The mod checks for that and does not turn the COE marker red for them.
 
+**Breathing Lateens** replaces the force of lateen sails with its own lift and drag model. It
+works that force out every frame from the live sail and the live wind, and it stops doing so in
+a shipyard, so this mod reads every lateen there with the game's own force. At sea its lateens
+drive harder and, close-hauled, push sideways harder, so expect more weather helm than the ring
+shows, most of all with the lateens aft. [Known Issues](Known-Issues) has rough figures. A lateen
+left set when the boat comes into the shipyard would carry its last force from sea into every
+bearing; the mod sets that aside for its own reading and leaves the sail as it was.
+
 **NANDTweaks** and **HMS Leopard** both change the shipyard camera. NANDTweaks' camera
 tweak raises the view with the right mouse button, the same control this mod uses; with
 `ExtendShipyardCamera` on, this mod's lift replaces it in the shipyard, from the deck to the

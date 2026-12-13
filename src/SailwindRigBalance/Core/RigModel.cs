@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using SailwindRigBalance.Compat;
 using UnityEngine;
 
 namespace SailwindRigBalance.Core
@@ -1262,9 +1263,14 @@ namespace SailwindRigBalance.Core
             object sUnampF = FUnampFwd.GetValue(sail);
             object sUnampS = FUnampSide.GetValue(sail);
             object sShadow = FShadowCol?.GetValue(sail);
+            Component blTrim = null;
 
             try
             {
+                // Breathing Lateens' figures from sea, if this lateen came in set, would otherwise
+                // stand in for the force at every pose. See BreathingLateens.
+                blTrim = BreathingLateens.Suspend(sail);
+
                 // A previewed sail is not wired to the hull yet; the force function dereferences
                 // shipRigidbody for the boat's axes, so lend it the hull's.
                 sail.shipRigidbody = body;
@@ -1466,6 +1472,8 @@ namespace SailwindRigBalance.Core
             }
             finally
             {
+                // First, and it never throws, so a failed restore below cannot leave it cleared.
+                BreathingLateens.Resume(blTrim);
                 sail.transform.localRotation = sRot;
                 sail.apparentWind = sApparent;
                 sail.currentUnroll = sUnroll;

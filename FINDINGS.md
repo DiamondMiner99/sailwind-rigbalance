@@ -1342,3 +1342,38 @@ UpdateWindForceOnSail, and see whether something put it back. Vanilla only reads
 sail with the old defect still fails. The pose is restored either way, inside TryEvaluateSail's own
 save and restore of the fields the update writes. A yes is kept for the sail; a no is asked again
 after two seconds, in case the other mod declined to place it at that moment.
+
+## 24. Breathing Lateens computes its lateen force outside the method we drive
+
+Breathing Lateens (FluffyJesus/Breathing-lateens, read at v1.0.2 in both the repo and the release
+DLL) replaces the lateen force in a postfix on Sail.UpdateWindForceOnSail: lift and drag from an
+angle of attack, camber, aspect ratio, yard pitch and tack side, written into
+`unamplifiedForwardForce` and `unamplifiedSidewayForce` with vanilla's share formulas applied to its
+own force direction. The model invokes that method for every pose, so the postfix runs inside a
+sweep. It computes nothing there, though. It copies `EffectiveAlphaDeg`, `AeroForceMag`,
+`HorizontalForceDir` (world space), `LuffIntensity` and the rest from the sail's LateenTrimState,
+which works them out in LateUpdate (SolveAndApplyPressureEquilibrium) from the live sail and
+`Sail.apparentWind`, and the postfix uses them only while `HasValidAerodynamics` is true.
+
+SolveAndApplyPressureEquilibrium returns before computing any of them whenever
+`GameState.currentShipyard` is set. `HasValidAerodynamics` defaults to false and is otherwise
+`unroll >= 0.03` from the last frame at sea. So in a shipyard:
+
+- a lateen added there, or furled when the boat came in, has the flag false and reads with
+  vanilla's force;
+- a lateen set when the boat came in keeps the flag true and its last figures from sea. Every pose
+  and every bearing then gets the same force, in the same world direction, scaled only by the
+  synthetic wind's magnitude: the trim search has nothing to choose between and that sail pushes
+  one way all round the ring.
+
+Compat/BreathingLateens.cs clears the flag (by name, through the property's private setter) for
+the length of one TryEvaluateSail and puts it back, so every lateen takes vanilla's path. The
+windcenter needs nothing: LateUpdate's ApplyVisualPitchAndCE turns it with the yard pitch every
+frame, shipyard included, and the model reads it per pose.
+
+Computing Breathing Lateens' force here was weighed and not done: its solver is about 2,600
+lines with sea-only terms (clew droop, gravity unloading, smoothed luffing), and the mod shipped
+three releases in four days, so a copy would drift. An offline estimate at its defaults (one
+lateen, sheetEase 0.15, yard pitch neutral, good tack, no swing limits, no clew twist) gives drive
+about 1.6 to 1.7 times vanilla from 30 to 90 degrees apparent, and side force 1.5x at 30, 1.2x at
+50, equal at 60 and well under on a reach. That is the gap Known Issues states.

@@ -35,6 +35,28 @@ for a boat you are looking at before buying, and while a boat is in the shipyard
 counts you as standing aboard wherever you really are, which puts that value kilometers off
 the boat when you are ashore.
 
+## Breathing Lateens' lateens read with the game's own force
+
+Breathing Lateens works out its lateen force every frame from the live sail and wind, and it
+skips that in a shipyard, so there is none of its force for the ring to read. Lateens are read
+with the game's own force instead.
+
+At sea its lateens pull harder. A rough estimate from its source, for one lateen at its default
+yard pitch and sheet, leaving out swing limits and the twist in the cloth:
+
+| Apparent wind off the bow | Drive | Side force |
+|---|---|---|
+| 30 degrees | about 1.7x | about 1.5x |
+| 50 degrees | about 1.7x | about 1.2x |
+| 60 degrees | about 1.7x | about the same |
+| 90 degrees | about 1.6x | about a third |
+
+More side force close-hauled means more heel, and heel adds weather helm on any rig. On a rig
+that mixes lateens with other sails, the lateens also count for more in the balance. So
+close-hauled the boat carries more weather helm than the ring shows, most of all with the
+lateens aft. How much depends on the yard pitch and sheet you set while sailing, which the
+shipyard has no way to know.
+
 ## No comparison against the previous rig
 
 The markers show where the rig stands now, not where it stood before the pending order, so

@@ -28,6 +28,7 @@ namespace SailwindRigBalance.Compat
         public const string InstrumentDisplayGuid = "com.dixiecapt.sailwind.marinershud";
         public const string LeopardGuid = "com.winter.leopard";
         public const string CoopGuid = "com.sailwindcoop.mod";
+        public const string BreathingLateensGuid = "com.breathinglateens.sailwind";
 
         /// <summary>
         /// Why each one matters to a center-of-effort / yaw-moment readout. Printed alongside the
@@ -51,6 +52,8 @@ namespace SailwindRigBalance.Compat
                 "adds hulls beyond the seven vanilla ones"),
             new KeyValuePair<string, string>(CoopGuid,
                 "adds remote crew weight to Rigidbody.centerOfMass, which is our yaw pivot"),
+            new KeyValuePair<string, string>(BreathingLateensGuid,
+                "replaces the lateen sail force at sea; in a shipyard lateens read with the game's own force"),
         };
 
         public static bool ShipyardExpansionInstalled { get; private set; }

@@ -202,6 +202,11 @@ any other, with that mod's own changes to it, and its Fisherman's Stays are not 
 part of the hull. Its sails place their own center of effort on every force update, which the
 mod recognizes, so they do not turn the COE marker red.
 
+Breathing Lateens changes the force of lateen sails only while sailing, so in the shipyard
+lateens read with the game's own force. Its lateens pull harder at sea, so expect more weather
+helm than the ring shows when close-hauled with the lateens aft. The wiki's Known Issues page has
+rough figures.
+
 **One caveat, on older Shipyard Expansion:** on SE v0.10.1 and earlier, the three added lug
 sails keep their center of effort outside the part that gets scaled, so it doesn't move when
 the sail is resized. When one is aboard, the COE marker turns red and says so. SE v0.11.0
